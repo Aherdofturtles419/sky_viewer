@@ -86,7 +86,7 @@ The cheaper alternative is the **Canon EF** version of the lens with a third-par
 | Item | Details |
 |---|---|
 | Rings | Astrodymium RS-135 V6.0, made for the Samyang/Rokinon 135mm f/2. 3D-printed PETG. |
-| Dovetail | Astrodymium RS-DBAR, **Vixen** version (sold separately). Check that the AM3 saddle takes Vixen first. |
+| Dovetail | Astrodymium RS-DBAR, **Vixen** version (sold separately). The AM3 saddle takes Vixen (confirmed). |
 | Expansion | Can take a guide scope, ZWO ASIAIR, or ZWO EAF later |
 | Where to buy | [Agena Astro – rings](https://agenaastro.com/astrodymium-ring-system-for-rokinon-samyang-135mm-lens-rs-135.html) · [Agena Astro – dovetail bar](https://agenaastro.com/astrodymium-vixen-arca-swiss-dovetail-bar-for-astrodymium-ring-system-rs-dbar.html) · [First Light Optics](https://firstlightoptics.com/adapters/astrodymium-v6-ring-system-for-samyang-rokinon-135mm-f2-lens.html) |
 | Price / weight | **TBD** (check the retailer page) |
