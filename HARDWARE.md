@@ -82,12 +82,21 @@ The alternative I considered was the Nikkor 85 mm f/1.8: about 14.4″/px, about
 
 The cheaper alternative is the **Canon EF** version of the lens with a third-party EF-to-Z adapter. The lens still has a manual aperture ring, but you lose aperture data in EXIF.
 
-### Lens support ring / collar for the Samyang 135 (planned purchase)
-- Third-party ring made for the Samyang 135mm f/2. Model **TBD**.
+### Astrodymium Ring System V6.0 (RS-135) for the Samyang 135 (future purchase)
+| Item | Details |
+|---|---|
+| Rings | Astrodymium RS-135 V6.0, made for the Samyang/Rokinon 135mm f/2. 3D-printed PETG. |
+| Dovetail | Astrodymium RS-DBAR, **Vixen** version (sold separately). Check that the AM3 saddle takes Vixen first. |
+| Expansion | Can take a guide scope, ZWO ASIAIR, or ZWO EAF later |
+| Where to buy | [Agena Astro – rings](https://agenaastro.com/astrodymium-ring-system-for-rokinon-samyang-135mm-lens-rs-135.html) · [Agena Astro – dovetail bar](https://agenaastro.com/astrodymium-vixen-arca-swiss-dovetail-bar-for-astrodymium-ring-system-rs-dbar.html) · [First Light Optics](https://firstlightoptics.com/adapters/astrodymium-v6-ring-system-for-samyang-rokinon-135mm-f2-lens.html) |
+| Price / weight | **TBD** (check the retailer page) |
+
 - **Why:** the lens is about 815 g. Mounting the lens, not the camera, to the dovetail stops the camera mount from sagging during long survey runs and balances better.
+- **EAF option:** there's an [RS-135 version with a ZWO EAF mount](https://agenaastro.com/astrodymium-ring-system-with-zwo-eaf-asiair-mount-for-rokinon-samyang-135mm-f-2-lens-rs-135-eaf-s.html) for motorized autofocus. It was out of stock as of 2026-11-27, so check again before buying if autofocus is wanted.
+- **Alternatives:** [nrStellar rings](https://agenaastro.com/nrstellar-rings-for-rokinon-samyang-135mm.html), or free 3D-printable rings ([MakerWorld](https://makerworld.com/models/2837231), [Printables](https://www.printables.com/model/466697-samyangrokinon-135mm-rings-fine-bahtinov-mask)). Don't use the Rokinon 35–150mm collar, which doesn't fit.
 
 ### Survey rig weight on the AM3
-Z5 (about 675 g) + FTZ II (125 g) + lens (815 g) ≈ **1.6 kg**, plus the support ring and dovetail. That's well within the AM3's payload.
+Z5 (about 675 g) + FTZ II (125 g) + lens (815 g) ≈ **1.6 kg**, plus the Astrodymium rings and dovetail. That's well within the AM3's payload.
 
 ---
 
