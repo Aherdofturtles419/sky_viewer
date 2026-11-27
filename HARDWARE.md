@@ -42,13 +42,52 @@ Observing site: Ohio, about 40.7° N, 81.7° W.
 | Aperture / focal ratio | **TBD** |
 | Field flattener / reducer | **TBD** |
 
-### Camera lenses for the survey
-None chosen yet. Candidates, both stopped down to about f/2.8:
+### Survey lens: Samyang / Rokinon 135mm f/2 ED UMC (planned purchase)
+Chosen for the all-sky survey. Buy the **Nikon F** version (with AE chip) and use it on the Z5 through an FTZ adapter. There's no native Z-mount version.
 
-| Lens | Scale on Z5 | Field of view on Z5 | Panels for Dec ≥ -30° (15% overlap) |
-|---|---|---|---|
-| Nikkor 85 mm f/1.8 | about 14.4″/px | about 23.8° × 16.0° | about 150 |
-| Samyang 135 mm f/2 | about 9.1″/px | about 15.2° × 10.1° | about 350 |
+| Spec | Value |
+|---|---|
+| Aperture range | f/2 to f/22, 9 rounded blades (plan to shoot at about f/2.8) |
+| Optics | 11 elements in 7 groups, 1 ED element |
+| Angle of view | 18.8° diagonal on full frame |
+| Scale on Z5 | about 9.1″/px |
+| Field of view on Z5 | about 15.2° × 10.1° |
+| Panels for Dec ≥ -30° (15% overlap) | about 350 |
+| Close focus | 0.8 m |
+| Size / weight | about 82 × 120 mm, about 815 g |
+| Filter thread | 77 mm |
+| Focus | Manual only |
+| AE chip (Nikon F version) | Reports aperture to the camera and records it in EXIF |
+
+Buying notes:
+- The original version may be discontinued new, so used is common.
+- Don't confuse it with the **UMC II** (about 840 g, a later revision) or the **T2.2 VDSLR** cine version (de-clicked aperture, gear rings). Both work for astro, but the plain f/2 ED UMC is the standard pick.
+- Spec sheet: [Clifton Cameras PDF](https://www.cliftoncameras.co.uk/uploads/downloads/Product%20Specifications/Samyang/Samyang%20135mm%20F2.0%20ED%20UMC%20Lens%20%E2%80%93%20Nikon%20F-Mount%20Full%20Spec.pdf)
+
+The alternative I considered was the Nikkor 85 mm f/1.8: about 14.4″/px, about 23.8° × 16.0°, and about 150 panels.
+
+---
+
+## Adapters and supports
+
+### Nikon FTZ II mount adapter (planned purchase)
+| Spec | Value |
+|---|---|
+| Purpose | F-mount lenses on Z-mount bodies |
+| Size / weight | about 70 mm diameter × 70 mm long, about 125 g |
+| Build | Weather-sealed |
+| Tripod foot | None (the original FTZ has one, and a used FTZ is a cheaper option) |
+| Price | about $297 new (2026) |
+| Official page | [Nikon FTZ II](https://imaging.nikon.com/imaging/lineup/accessory/camera/ftz_2/) |
+
+The cheaper alternative is the **Canon EF** version of the lens with a third-party EF-to-Z adapter. The lens still has a manual aperture ring, but you lose aperture data in EXIF.
+
+### Lens support ring / collar for the Samyang 135 (planned purchase)
+- Third-party ring made for the Samyang 135mm f/2. Model **TBD**.
+- **Why:** the lens is about 815 g. Mounting the lens, not the camera, to the dovetail stops the camera mount from sagging during long survey runs and balances better.
+
+### Survey rig weight on the AM3
+Z5 (about 675 g) + FTZ II (125 g) + lens (815 g) ≈ **1.6 kg**, plus the support ring and dovetail. That's well within the AM3's payload.
 
 ---
 
