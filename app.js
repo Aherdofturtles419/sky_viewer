@@ -130,6 +130,74 @@ A.init.then(async () => {
     fullscreenButtonEl.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
   });
 
+  // Email signup modal. The form does a real cross-origin POST targeted at
+  // a hidden iframe (see index.html) rather than fetch(), so there's no
+  // CORS question and no API key is ever needed here.
+  const subscribeToggleEl = document.getElementById('subscribe-toggle');
+  const subscribePopupEl = document.getElementById('subscribe-popup');
+  const subscribeFormEl = document.getElementById('subscribe-form');
+  const subscribeWebsiteEl = document.getElementById('subscribe-website'); // honeypot
+  const subscribeSubmitEl = document.getElementById('subscribe-submit');
+  const subscribeStatusEl = document.getElementById('subscribe-status');
+  const subscribeFrameEl = document.getElementById('subscribe-hidden-frame');
+
+  function openSubscribePopup() {
+    settingsMenuEl.classList.remove('open');
+    subscribeStatusEl.textContent = '';
+    subscribeStatusEl.className = '';
+    subscribePopupEl.hidden = false;
+  }
+
+  function closeSubscribePopup() {
+    subscribePopupEl.hidden = true;
+  }
+
+  subscribeToggleEl.addEventListener('click', openSubscribePopup);
+  document.getElementById('subscribe-popup-close').addEventListener('click', closeSubscribePopup);
+  subscribePopupEl.addEventListener('click', (event) => {
+    if (event.target === subscribePopupEl) {
+      closeSubscribePopup();
+    }
+  });
+
+  let subscribeFrameListenerAttached = false;
+
+  subscribeFormEl.addEventListener('submit', (event) => {
+    // Bots tend to fill every field, including ones a real visitor never
+    // sees. Silently drop the submission but still show success, so a bot
+    // can't tell it was blocked.
+    if (subscribeWebsiteEl.value) {
+      event.preventDefault();
+      subscribeStatusEl.textContent = "Thanks! Check your email to confirm.";
+      subscribeStatusEl.className = 'success';
+      return;
+    }
+
+    // Otherwise let the real submit happen -- the browser POSTs to
+    // Buttondown and navigates the hidden iframe, not this page.
+    subscribeSubmitEl.disabled = true;
+    subscribeStatusEl.textContent = 'Submitting…';
+    subscribeStatusEl.className = '';
+
+    if (!subscribeFrameListenerAttached) {
+      subscribeFrameListenerAttached = true;
+      subscribeFrameEl.addEventListener('load', () => {
+        // The iframe's response is cross-origin, so we can't actually read
+        // whether Buttondown accepted the email. This optimistic message
+        // covers the common case (a valid email is accepted); it's a known
+        // v1 simplification rather than true error feedback.
+        subscribeStatusEl.textContent = "Thanks! Check your email to confirm.";
+        subscribeStatusEl.className = 'success';
+        subscribeSubmitEl.disabled = false;
+      });
+    }
+  });
+
+  // Future spam mitigation: a Cloudflare Turnstile widget (public sitekey,
+  // safe to embed client-side) could go here, right before #subscribe-submit
+  // in index.html. Not wired up for v1 -- verifying a Turnstile token needs
+  // a small server-side proxy, which is more than this static site has.
+
   // On mobile there's no room for the opacity slider to sit on the map on
   // its own, so it moves into the settings menu instead; on desktop it
   // stays on the map as before. This moves the actual element back and

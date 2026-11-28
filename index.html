@@ -39,6 +39,7 @@
       <button id="settings-toggle" class="panel-toggle" aria-label="Settings">&#9881;</button>
       <div id="settings-menu">
         <button id="fullscreen-toggle">Fullscreen</button>
+        <button id="subscribe-toggle">Notify me of new photos</button>
       </div>
       <div id="panel-backdrop"></div>
       <div id="opacity-control">
@@ -69,6 +70,35 @@
           <p>Sky Viewer lets you explore the night sky through my own astrophotography, placed exactly where each object actually sits. Browse the list or tap a highlighted region on the map to see details — pinch to zoom, drag to pan.</p>
           <button id="intro-popup-dismiss">Got it</button>
         </div>
+      </div>
+
+      <!-- Email signup: a real form POST targeted at a hidden iframe, not a
+           fetch() call, so it's a genuine cross-origin navigation and never
+           hits CORS. No API key is ever needed here -- that only lives in
+           the GitHub Action that sends new-photo notifications. -->
+      <div id="subscribe-popup" hidden>
+        <div id="subscribe-popup-content">
+          <button id="subscribe-popup-close" aria-label="Close">&times;</button>
+          <h2>Get notified of new photos</h2>
+          <p>Enter your email and I'll send a note whenever a new astrophoto is added.</p>
+          <form id="subscribe-form" target="subscribe-hidden-frame" method="post"
+                action="https://buttondown.com/api/emails/embed-subscribe/REPLACE_WITH_BUTTONDOWN_USERNAME">
+            <label for="subscribe-email">Email address</label>
+            <input type="email" id="subscribe-email" name="email" required autocomplete="email">
+            <!-- Honeypot: real visitors never see or fill this field. -->
+            <div class="subscribe-hp" aria-hidden="true">
+              <label for="subscribe-website">Website</label>
+              <input type="text" id="subscribe-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit" id="subscribe-submit">Subscribe</button>
+          </form>
+          <p id="subscribe-status" role="status" aria-live="polite"></p>
+          <p id="subscribe-privacy">
+            Double opt-in &mdash; you'll get one confirmation email, and every future email has an unsubscribe link.
+            Powered by <a href="https://buttondown.com" target="_blank" rel="noopener">Buttondown</a>.
+          </p>
+        </div>
+        <iframe name="subscribe-hidden-frame" id="subscribe-hidden-frame" hidden></iframe>
       </div>
     </div>
 
@@ -103,7 +133,15 @@
     </aside>
   </div>
 
-  <script type="text/javascript" src="https://aladin.cds.unistra.fr/AladinLite/api/v3/3.8.1/aladin.js" charset="utf-8"></script>
-  <script src="app.js"></script>
+  <!-- Aladin Lite 3.8.1 from npm (the CDS-hosted /api/v3/3.8.1/ URL now 404s).
+       The npm build is an ES module, so expose it as the global `A` that
+       app.js expects, then load app.js. -->
+  <script type="module">
+    import A from 'https://cdn.jsdelivr.net/npm/aladin-lite@3.8.1/dist/aladin.js';
+    window.A = A;
+    const app = document.createElement('script');
+    app.src = 'app.js';
+    document.body.appendChild(app);
+  </script>
 </body>
 </html>

@@ -661,3 +661,127 @@ html, body {
   font-size: 14px;
   cursor: pointer;
 }
+
+/* Email signup modal. Unlike #intro-popup, this has no base display:none
+   and no mobile-only gating -- it works the same at every width, controlled
+   purely by the hidden attribute. */
+#subscribe-popup:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 7, 12, 0.75);
+}
+
+#subscribe-popup-content {
+  position: relative;
+  max-width: 360px;
+  width: 100%;
+  background: #12151cf0;
+  backdrop-filter: blur(6px);
+  border: 1px solid #262b36;
+  border-radius: 12px;
+  padding: 20px;
+  color: #e6e8ee;
+  text-align: center;
+}
+
+#subscribe-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #9aa3b2;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+#subscribe-popup-close:hover {
+  color: #e6e8ee;
+}
+
+#subscribe-popup-content h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+#subscribe-popup-content p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c7cdda;
+}
+
+#subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#subscribe-form label {
+  text-align: left;
+  font-size: 13px;
+  color: #9aa3b2;
+}
+
+#subscribe-email {
+  background: #1b2029;
+  color: #e6e8ee;
+  border: 1px solid #262b36;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.subscribe-hp {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}
+
+#subscribe-submit {
+  background: #00ffaa;
+  color: #0b0d12;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#subscribe-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#subscribe-status {
+  min-height: 1.2em;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+#subscribe-status.success {
+  color: #00ffaa;
+}
+
+#subscribe-status.error {
+  color: #ff6b6b;
+}
+
+#subscribe-privacy {
+  margin: 0;
+  font-size: 12px;
+  color: #9aa3b2;
+}
+
+#subscribe-privacy a {
+  color: #9aa3b2;
+}

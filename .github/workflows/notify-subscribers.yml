@@ -1,0 +1,45 @@
+name: Notify subscribers of new photos
+
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+    inputs:
+      before_sha:
+        description: 'Old manifest commit SHA (blank = use push event before-SHA)'
+        default: ''
+      after_sha:
+        description: 'New manifest commit SHA (blank = HEAD)'
+        default: ''
+      dry_run:
+        description: 'Print the computed diff/email instead of calling Buttondown'
+        type: boolean
+        default: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so `git show <sha>:manifest.json` works for any sha
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Resolve before/after SHAs and dry-run flag
+        id: resolve
+        run: |
+          echo "before=${{ github.event.inputs.before_sha || github.event.before }}" >> "$GITHUB_OUTPUT"
+          echo "after=${{ github.event.inputs.after_sha || github.sha }}" >> "$GITHUB_OUTPUT"
+          echo "dry_run=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run || 'false' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and send notification
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BEFORE_SHA: ${{ steps.resolve.outputs.before }}
+          AFTER_SHA: ${{ steps.resolve.outputs.after }}
+          DRY_RUN: ${{ steps.resolve.outputs.dry_run }}
+        run: python .github/scripts/notify_new_photos.py
